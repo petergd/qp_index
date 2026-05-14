@@ -1,0 +1,15 @@
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Compiled C binaries and object files
+*.exe
+*.out
+*.o
+*.obj
+
+# Specifically ignore the Mac/Linux executable we made earlier
+qp_test
+
+# Ignore the python cache if you run any python scripts later
+__pycache__/
