@@ -1,0 +1,27 @@
+name: C/C++ CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up GCC
+      run: sudo apt-get install -y gcc
+    - name: Compile C program
+      run: gcc qp_test.c qp_math.c qp_cipher.c -o qp_unittest -lm
+    - name: Run tests
+      run: |
+          if ./qp_unittest; then
+            echo "Test Passed"
+          else
+            echo "Test Failed"
+            exit 1
+          fi
